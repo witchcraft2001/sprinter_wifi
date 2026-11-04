@@ -929,4 +929,5 @@ NTP_BSS_END	EQU PARSED_SECOND + 1
 
 	ENDMODULE
 
+	ASSERT	$ == WIFI.RS_BUFF	; esplib must be the last emitting include (RS_BUFF = image end)
 	END MAIN.START

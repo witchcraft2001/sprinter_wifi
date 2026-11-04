@@ -1433,5 +1433,6 @@ RECV_BUFFER	EQU WIN2_BASE
 	ENDMODULE
 
 	IFNDEF	DLSPEED_REQUEST_TEST
+	ASSERT	$ == WIFI.RS_BUFF	; esplib must be the last emitting include (RS_BUFF = image end)
 	END MAIN.START
 	ENDIF

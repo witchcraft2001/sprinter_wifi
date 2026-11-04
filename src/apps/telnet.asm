@@ -2296,4 +2296,5 @@ TELNET_BSS_END	EQU NEG_BUF + NEG_BUF_SIZE
 
 	ENDMODULE
 
+	ASSERT	$ == WIFI.RS_BUFF	; esplib must be the last emitting include (RS_BUFF = image end)
 	END MAIN.START

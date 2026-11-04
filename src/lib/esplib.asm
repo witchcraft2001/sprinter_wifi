@@ -912,7 +912,9 @@ MSG_FAIL	DB "FAIL", 0
 ; Prefix of the ESP "busy p..."/"busy s..." state line
 MSG_BUSY	DB "busy", 0
 
-; Buffer to receive response from ESP
+; Buffer to receive response from ESP. Not allocated: it starts at the image
+; end, so esplib.asm must be the last include that emits bytes. Apps check
+; this with ASSERT $ == WIFI.RS_BUFF at their end.
 RS_BUFF	
 	;DS RS_BUFF_SIZE, 0
 

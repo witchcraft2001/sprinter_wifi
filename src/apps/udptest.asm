@@ -585,4 +585,5 @@ UDPTEST_BSS_END	EQU RECV_BUFFER + RECV_BUFFER_SIZE
 
 	ENDMODULE
 
+	ASSERT	$ == WIFI.RS_BUFF	; esplib must be the last emitting include (RS_BUFF = image end)
 	END MAIN.START

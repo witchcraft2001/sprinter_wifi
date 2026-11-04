@@ -981,6 +981,9 @@ BAUD_TRY2_DIVISOR	DB 0
 BAUD_TRY2_FLOW		DB 0
 NUM_BUFF	DS 6,0
 
+	INCLUDE "netcfg_scan.asm"
+	INCLUDE "netup_busy_retry.asm"
+
 	ENDMODULE
 
 	DEFINE	WCOMMON_NET_SESSION_QUERY	; scan wizard asks whether NETUP published a session
@@ -992,14 +995,14 @@ NUM_BUFF	DS 6,0
 
 	MODULE MAIN
 
-	INCLUDE "netcfg_scan.asm"
-	INCLUDE "netup_busy_retry.asm"
-
 INPUT_BUFF	EQU NETCFG.NETCFG_BSS_END
 NETCFG_APP_BSS_END	EQU INPUT_BUFF + INPUT_BUFF_SIZE
 SCAN_SENTINEL	EQU WIFI.RS_BUFF + RS_BUFF_SIZE - 48
 
 	ASSERT	NETCFG_APP_BSS_END < 0xC000
+	; esplib must stay the last emitting include: WIFI.RS_BUFF is an
+	; unallocated label at the image end, anything after it is overwritten.
+	ASSERT	$ == WIFI.RS_BUFF
 
 	ENDMODULE
 

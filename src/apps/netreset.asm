@@ -103,4 +103,5 @@ MSG_FAILED
 	INCLUDE "isa.asm"
 	INCLUDE "esplib.asm"
 
+	ASSERT	$ == WIFI.RS_BUFF	; esplib must be the last emitting include (RS_BUFF = image end)
 	END MAIN.START

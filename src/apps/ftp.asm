@@ -3788,6 +3788,7 @@ PASV_P2
 ; reused as BSS. Only rarely-used (cold) code/data belongs here so WIN1 stays
 ; free for the hot path; the receive/flush path never maps the overlay.
 ; ------------------------------------------------------
+		ASSERT	$ == WIFI.RS_BUFF	; overlay starts exactly at the RS_BUFF anchor
 OVERLAY_SRC
 		DISP	OVERLAY_RUN
 OVL_BASE
@@ -4046,5 +4047,7 @@ RECV_BUFFER	EQU WIN2_BASE
 		ENDMODULE
 
 		IFNDEF FTP_RECEIVE_TEST
+		; Only the cold overlay may follow esplib (copied out before any ESP I/O).
+		ASSERT	$ == WIFI.RS_BUFF + MAIN.OVERLAY_SIZE
 		END MAIN.START
 		ENDIF

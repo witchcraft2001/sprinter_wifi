@@ -75,6 +75,16 @@ end label. Clear that runtime area at program start only when the code depends
 on zeroed memory. Small state variables and required initialized data may remain
 in the file.
 
+`WIFI.RS_BUFF` is an unallocated label at the end of `esplib.asm`, so the ESP
+response buffer starts at the image end and `esplib.asm` must be the last
+include that emits bytes. Code or data placed after it is overwritten by AT
+replies and then executed or read as garbage. Every app ends with
+`ASSERT $ == WIFI.RS_BUFF` to catch this. FTP is the only exception: its WIN2
+overlay follows esplib deliberately, because `INIT_RUNTIME_PAGE` copies it out
+as the first action in `START`, before any ESP traffic. FTP checks
+`$ == WIFI.RS_BUFF + MAIN.OVERLAY_SIZE` instead. UNETESP.DLL reserves its BSS as
+in-image zeros starting at `WIFI.RS_BUFF`.
+
 Utilities that accept long command lines must use the full 512-byte DSS EXE
 header with code file offset `0x0200`. There are two valid load profiles:
 

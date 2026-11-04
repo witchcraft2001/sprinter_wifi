@@ -309,4 +309,5 @@ BUFF_TEST1	DS RS_BUFF_SIZE,0
 	INCLUDE "netcfg_lib.asm"
 	INCLUDE "esplib.asm"
 
+	ASSERT	$ == WIFI.RS_BUFF	; esplib must be the last emitting include (RS_BUFF = image end)
     END ;MAIN.START

@@ -3,6 +3,8 @@
 ;
 ; Included by NETUP and by tools/netup_busy_vectors.asm so the host-side
 ; harness executes the same Z80 retry loop as the application.
+; Include before esplib.asm: WIFI.RS_BUFF starts at the image end, so code
+; placed after esplib is overwritten by the reply it waits for.
 ;
 ; Required definitions:
 ;   NETUP_BUSY_RETRIES, NETUP_BUSY_DELAY

@@ -2835,6 +2835,7 @@ DLL_BSS_END	EQU LASTERR_BUF + RS_BUFF_SIZE
 
 	ENDMODULE
 
+	ASSERT	$ == WIFI.RS_BUFF		; nothing emitted between esplib and its BSS
 	DS UNET.DLL_BSS_END - $, 0	; reserve BSS as in-image zeros
 	DB 0x55				; canary: keep the BSS region in the raw image
 	ASSERT $ <= 0x4000		; image (incl. header at load) fits one 16 KB window

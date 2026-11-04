@@ -4,6 +4,8 @@
 ; Included inside MODULE MAIN by src/apps/netcfg.asm and by
 ; tools/netcfg_scan_vectors.asm, so the host-side harness runs the exact
 ; same Z80 parsing code as the application.
+; Include before esplib.asm: WIFI.RS_BUFF starts at the image end, so code
+; placed after esplib is overwritten by the very AT+CWLAP reply it parses.
 ;
 ; Tolerates both the real ESP-AT AT+CWLAPOPT=1,23 short form
 ;   +CWLAP:(<ecn>,"<ssid>",<rssi>,<ch>)

@@ -595,4 +595,5 @@ ARG_BUF		DS 5,0
 	INCLUDE "wcommon.asm"
 	INCLUDE "esplib.asm"
 	ASSERT $ < 0xC000
+	ASSERT	$ == WIFI.RS_BUFF	; esplib must be the last emitting include (RS_BUFF = image end)
 	END MAIN.START
