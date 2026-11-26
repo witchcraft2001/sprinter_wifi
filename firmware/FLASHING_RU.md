@@ -4,10 +4,10 @@
 
 Рекомендуемый образ прошивки:
 
-[`SprinterESP-AT-v2.2.2.0-runtime-flow-fix-full-2MB.bin`](SprinterESP-AT-v2.2.2.0-runtime-flow-fix-full-2MB.bin)
+[`SprinterESP-AT-v2.2.2.0-r2-full-2MB.bin`](SprinterESP-AT-v2.2.2.0-r2-full-2MB.bin)
 
 Ссылка для скачивания:
-[GitHub-репозиторий Sprinter ESP Network Kit](https://github.com/witchcraft2001/sprinter_wifi/blob/main/firmware/SprinterESP-AT-v2.2.2.0-runtime-flow-fix-full-2MB.bin).
+[GitHub-репозиторий Sprinter ESP Network Kit](https://github.com/witchcraft2001/sprinter_wifi/blob/main/firmware/SprinterESP-AT-v2.2.2.0-r2-full-2MB.bin).
 
 Это **полный образ объёмом 2 МБ**. Его нужно записывать с адреса `0x0`; не
 смешивайте его с файлами от старых многокомпонентных выпусков ESP-AT.
@@ -44,13 +44,13 @@ J2, нажмите SW1+SW2, отпустите SW1, а через одну-дв�
 используется `/dev/ttyUSB0` или `/dev/ttyACM0`.
 
 ```sh
-esptool.py --chip esp8266 --port <PORT> --baud 115200 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 2MB 0x0 <PATH-TO-BIN>/SprinterESP-AT-v2.2.2.0-runtime-flow-fix-full-2MB.bin
+esptool.py --chip esp8266 --port <PORT> --baud 115200 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 2MB 0x0 <PATH-TO-BIN>/SprinterESP-AT-v2.2.2.0-r2-full-2MB.bin
 ```
 
 Пример команды для прошивки:
 
 ```sh
-esptool.py --chip esp8266 --port /dev/cu.usbserial-0001 --baud 115200 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 2MB 0x0 /Users/dmitry/dev/esp/esp-at/build/SprinterESP_v2.2.2.0/SprinterESP-AT-v2.2.2.0-runtime-flow-fix-full-2MB.bin
+esptool.py --chip esp8266 --port /dev/cu.usbserial-0001 --baud 115200 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 2MB 0x0 /Users/dmitry/dev/esp/esp-at/build/SprinterESP_v2.2.2.0/SprinterESP-AT-v2.2.2.0-r2-full-2MB.bin
 ```
 
 Имя последовательного порта и путь к образу приведены только для примера и
